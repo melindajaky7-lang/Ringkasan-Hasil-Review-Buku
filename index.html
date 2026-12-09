@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ringkasan Buku - Komik Edukatif Pixton</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f3ff;
+            color: #292747;
+            line-height: 1.7;
+        }
+
+        :root {
+            --ungu: #6546d7;
+            --ungu-gelap: #35236f;
+            --biru: #3289df;
+            --toska: #20b9a8;
+            --emas: #ffc857;
+            --putih: #ffffff;
+            --abu: #f3f5ff;
+        }
+
+        /* NAVIGASI */
+        header {
+            background: rgba(44, 32, 95, 0.96);
+            padding: 15px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(35, 25, 75, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--emas);
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 9px 13px;
+            font-size: 13px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--emas);
+            color: var(--ungu-gelap);
+            transform: translateY(-3px);
+        }
+
+        /* BERANDA */
+        .hero {
+            min-height: 570px;
+            padding: 75px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+            background:
+                radial-gradient(circle at 85% 20%, #a99aff 0, transparent 28%),
+                linear-gradient(135deg, #38216e, #6546d7 55%, #288fd4);
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-text {
+            max-width: 650px;
+            animation: muncul 1s ease;
+        }
+
+        .label {
+            display: inline-block;
+            background: rgba(255,255,255,0.17);
+            color: #ffe29a;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 18px;
+            border-radius: 30px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 5vw, 57px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--emas);
+        }
+
+        .hero p {
+            color: #eeeaff;
+            font-size: 17px;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .tombol {
+            display: inline-block;
+            background: var(--emas);
+            color: #35236f;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .tombol:hover {
+            background: white;
+            transform: translateY(-5px);
+        }
+
+        .hero-image {
+            width: 290px;
+            min-width: 240px;
+            background: rgba(255,255,255,0.15);
+            padding: 15px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 25px;
+            transform: rotate(3deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            animation: melayang 4s infinite ease-in-out;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 15px;
+            background: white;
+        }
+
+        /* BAGIAN UMUM */
+        section {
+            padding: 75px 8%;
+        }
+
+        .judul-section {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .judul-section small {
+            color: var(--ungu);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .judul-section h2 {
+            color: var(--ungu-gelap);
+            font-size: clamp(27px, 4vw, 36px);
+            margin-top: 8px;
+        }
+
+        .judul-section p {
+            max-width: 650px;
+            margin: 10px auto;
+            color: #74718c;
+        }
+
+        /* IDENTITAS */
+        .identitas {
+            background: white;
+        }
+
+        .identitas-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 950px;
+            margin: auto;
+            background: #f7f5ff;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(70,50,130,0.08);
+        }
+
+        .identitas-container img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 10px 20px #d5cef0;
+        }
+
+        .identitas-info h3 {
+            color: var(--ungu);
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .identitas-info p {
+            margin: 12px 0;
+            border-bottom: 1px dashed #d9d3f0;
+            padding-bottom: 9px;
+        }
+
+        .identitas-info strong {
+            color: var(--ungu-gelap);
+        }
+
+        /* RINGKASAN */
+        .ringkasan {
+            background: linear-gradient(180deg, #f5f3ff, #eaf5ff);
+        }
+
+        .kartu-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 23px;
+        }
+
+        .kartu {
+            background: white;
+            padding: 28px;
+            border-radius: 22px;
+            box-shadow: 0 8px 25px rgba(60,50,110,0.08);
+            transition: 0.35s;
+            border-bottom: 5px solid var(--ungu);
+        }
+
+        .kartu:nth-child(2) {
+            border-bottom-color: var(--toska);
+        }
+
+        .kartu:nth-child(3) {
+            border-bottom-color: var(--emas);
+        }
+
+        .kartu:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 15px 30px rgba(60,50,110,0.16);
+        }
+
+        .ikon {
+            width: 55px;
+            height: 55px;
+            background: #eee9ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+        }
+
+        .kartu h3 {
+            color: var(--ungu-gelap);
+            margin-bottom: 10px;
+        }
+
+        .kartu p {
+            color: #77738c;
+            font-size: 14px;
+        }
+
+        /* PIXTON */
+        .pixton {
+            background: white;
+        }
+
+        .pixton-box {
+            background: linear-gradient(120deg, #e9e4ff, #e0f7f5);
+            padding: 35px;
+            border-radius: 25px;
+            max-width: 1000px;
+            margin: auto;
+            border: 1px solid #ded7ff;
+        }
+
+        .pixton-box h3 {
+            color: var(--ungu);
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .pixton-box p {
+            color: #5e5b76;
+            margin-bottom: 15px;
+        }
+
+        .pixton-link {
+            display: inline-block;
+            background: var(--ungu);
+            color: white;
+            text-decoration: none;
+            padding: 12px 23px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .pixton-link:hover {
+            background: var(--toska);
+            transform: translateY(-3px);
+        }
+
+        /* CARA MEMBUAT AKUN */
+        .akun {
+            background: #f5f3ff;
+        }
+
+        .langkah-container {
+            max-width: 900px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .langkah {
+            background: white;
+            padding: 25px;
+            display: flex;
+            gap: 17px;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(70,50,130,0.07);
+            transition: 0.3s;
+        }
+
+        .langkah:hover {
+            transform: translateX(6px);
+            box-shadow: 0 10px 25px rgba(70,50,130,0.13);
+        }
+
+        .nomor {
+            min-width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--ungu), var(--biru));
+            color: white;
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .langkah h3 {
+            color: var(--ungu-gelap);
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .langkah p {
+            font-size: 14px;
+            color: #77738c;
+        }
+
+        /* ETNOMATEMATIKA */
+        .etno {
+            background: white;
+        }
+
+        .etno .kartu {
+            border-bottom: 5px solid var(--toska);
+        }
+
+        .etno .ikon {
+            background: #dff8f2;
+        }
+
+        /* MANFAAT */
+        .manfaat {
+            background: linear-gradient(135deg, #38216e, #6546d7);
+            color: white;
+        }
+
+        .manfaat .judul-section small {
+            color: var(--emas);
+        }
+
+        .manfaat .judul-section h2 {
+            color: white;
+        }
+
+        .manfaat .judul-section p {
+            color: #e1dcff;
+        }
+
+        .manfaat-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .manfaat-item {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 25px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .manfaat-item:hover {
+            background: rgba(255,255,255,0.22);
+            transform: translateY(-7px);
+        }
+
+        .manfaat-item h3 {
+            color: var(--emas);
+            margin: 10px 0;
+        }
+
+        .manfaat-item p {
+            color: #eeeaff;
+            font-size: 14px;
+        }
+
+        .manfaat-item span {
+            font-size: 30px;
+        }
+
+        /* KESIMPULAN */
+        .kesimpulan {
+            background: #f5f3ff;
+        }
+
+        .kesimpulan-box {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+            padding: 40px;
+            border-radius: 25px;
+            background: white;
+            border: 2px solid #e3dcff;
+            box-shadow: 0 10px 30px rgba(70,50,130,0.08);
+        }
+
+        .kesimpulan-box h3 {
+            color: var(--ungu);
+            font-size: 26px;
+            margin-bottom: 15px;
+        }
+
+        .kesimpulan-box p {
+            color: #66627c;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #281b53;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h3 {
+            color: var(--emas);
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #d8d1f5;
+            font-size: 13px;
+        }
+
+        .kembali {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--emas);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .kembali:hover {
+            color: white;
+        }
+
+        /* ANIMASI */
+        @keyframes melayang {
+            0%, 100% { transform: translateY(0) rotate(3deg); }
+            50% { transform: translateY(-13px) rotate(1deg); }
+        }
+
+        @keyframes muncul {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            header {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-image {
+                width: 260px;
+            }
+
+            .kartu-container,
+            .manfaat-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 55px 6%;
+            }
+
+            nav a {
+                font-size: 11px;
+                padding: 7px 9px;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+            .identitas-container {
+                grid-template-columns: 1fr;
+            }
+
+            .identitas-container img {
+                max-width: 250px;
+                margin: auto;
+            }
+
+            .kartu-container,
+            .langkah-container,
+            .manfaat-container {
+                grid-template-columns: 1fr;
+            }
+
+            .pixton-box,
+            .kesimpulan-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGASI -->
+    <header>
+        <div class="logo">PIXTON<span>.</span></div>
+
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#identitas">Identitas</a>
+            <a href="#ringkasan">Ringkasan</a>
+            <a href="#pixton">Pixton</a>
+            <a href="#akun">Buat Akun</a>
+            <a href="#etno">Etnomatematika</a>
+            <a href="#manfaat">Manfaat</a>
+            <a href="#kesimpulan">Kesimpulan</a>
+        </nav>
+    </header>
+
+    <!-- BERANDA -->
+    <section class="hero" id="beranda">
+
+        <div class="hero-text">
+            <div class="label">📚 WEBSITE RINGKASAN BUKU</div>
+
+            <h1>
+                Belajar Matematika Lebih
+                <span>Menarik!</span>
+            </h1>
+
+            <p>
+                Mengenal pembuatan komik edukatif berbasis
+                etnomatematika menggunakan aplikasi Pixton.
+                Belajar matematika menjadi lebih kreatif,
+                menyenangkan, dan dekat dengan budaya sekitar.
+            </p>
+
+            <a href="#ringkasan" class="tombol">
+                Jelajahi Isi Buku →
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img src="BUKU.jpeg" alt="Sampul buku Pixton"
+                 onerror="this.style.display='none'">
+        </div>
+
+    </section>
+
+    <!-- IDENTITAS BUKU -->
+    <section class="identitas" id="identitas">
+
+        <div class="judul-section">
+            <small>Mengenal Buku</small>
+            <h2>Identitas Buku</h2>
+            <p>Informasi mengenai buku yang menjadi sumber ringkasan website ini.</p>
+        </div>
+
+        <div class="identitas-container">
+
+            <img src="buku1.jpeg" alt="Sampul buku"
+                 onerror="this.style.display='none'">
+
+            <div class="identitas-info">
+                <h3>Informasi Buku</h3>
+
+                <p><strong>Judul:</strong> Panduan Praktis Membuat Komik Edukatif Berbasis Etnomatematika dengan Pixton</p>
+
+                <p><strong>Penulis:</strong> Sigit Sugiarto</p>
+
+                <p><strong>Penerbit:</strong> Sintesa Mandiri Karya</p>
+
+                <p><strong>Tahun:</strong> 2025</p>
+
+                <p><strong>ISBN:</strong> 978-634-96198-3-7</p>
+
+                <p><strong>Topik:</strong> Media Pembelajaran Matematika dan Etnomatematika</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- RINGKASAN -->
+    <section class="ringkasan" id="ringkasan">
+
+        <div class="judul-section">
+            <small>Isi Pembahasan</small>
+            <h2>Ringkasan Isi Buku</h2>
+            <p>Beberapa pokok pembahasan yang dapat dipelajari dari buku ini.</p>
+        </div>
+
+        <div class="kartu-container">
+
+            <div class="kartu">
+                <div class="ikon">📖</div>
+                <h3>Komik Edukatif</h3>
+                <p>
+                    Komik edukatif merupakan media pembelajaran
+                    yang menyampaikan materi melalui cerita,
+                    ilustrasi, dan percakapan sehingga pembelajaran
+                    lebih menarik.
+                </p>
+            </div>
+
+            <div class="kartu">
+                <div class="ikon">💻</div>
+                <h3>Aplikasi Pixton</h3>
+                <p>
+                    Pixton merupakan platform digital yang dapat
+                    dimanfaatkan untuk membuat komik dengan
+                    karakter, latar, ekspresi, dan dialog.
+                </p>
+            </div>
+
+            <div class="kartu">
+                <div class="ikon">🌺</div>
+                <h3>Etnomatematika</h3>
+                <p>
+                    Etnomatematika menghubungkan konsep matematika
+                    dengan kebudayaan dan aktivitas masyarakat
+                    dalam kehidupan sehari-hari.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PENGENALAN PIXTON -->
+    <section class="pixton" id="pixton">
+
+        <div class="judul-section">
+            <small>Media Digital</small>
+            <h2>Mengenal Aplikasi Pixton</h2>
+            <p>Media kreatif untuk membuat cerita komik digital.</p>
+        </div>
+
+        <div class="pixton-box">
+
+            <h3>🎨 Apa Itu Pixton?</h3>
+
+            <p>
+                Pixton adalah platform pembuatan komik digital
+                yang memungkinkan pengguna menyusun cerita
+                menggunakan karakter, latar tempat, ekspresi,
+                pose, dan percakapan. Dalam pembelajaran,
+                komik dapat digunakan untuk menyampaikan
+                materi matematika melalui cerita yang dekat
+                dengan kehidupan peserta didik.
+            </p>
+
+            <p>
+                Melalui komik, peserta didik dapat menuangkan
+                ide dan kreativitas sekaligus menghubungkan
+                materi pelajaran dengan lingkungan sekitarnya.
+            </p>
+
+            <a href="https://www.pixton.com/"
+               target="_blank" class="pixton-link">
+                Kunjungi Situs Pixton ↗
+            </a>
+
+        </div>
+    </section>
+
+    <!-- CARA MEMBUAT AKUN -->
+    <section class="akun" id="akun">
+
+        <div class="judul-section">
+            <small>Panduan Pengguna</small>
+            <h2>Cara Membuat Akun di Pixton</h2>
+            <p>
+                Tahapan awal yang dapat diikuti untuk
+                mengenal dan mulai menggunakan platform Pixton.
+            </p>
+        </div>
+
+        <div class="langkah-container">
+
+            <div class="langkah">
+                <div class="nomor">01</div>
+                <div>
+                    <h3>Membuka Situs Pixton</h3>
+                    <p>
+                        Buka browser pada perangkat, kemudian
+                        kunjungi situs resmi Pixton.
+                    </p>
+                </div>
+            </div>
+
+            <div class="langkah">
+                <div class="nomor">02</div>
+                <div>
+                    <h3>Memilih Menu Pendaftaran</h3>
+                    <p>
+                        Pada halaman utama, cari dan pilih
+                        menu untuk membuat akun atau mendaftar.
+                    </p>
+                </div>
+            </div>
+
+            <div class="langkah">
+                <div class="nomor">03</div>
+                <div>
+                    <h3>Memilih Jenis Pengguna</h3>
+                    <p>
+                        Pilih jenis akun yang sesuai dengan
+                        kebutuhan, misalnya sebagai pendidik
+                        atau peserta didik.
+                    </p>
+                </div>
+            </div>
+
+            <div class="langkah">
+                <div class="nomor">04</div>
+                <div>
+                    <h3>Mengisi Data Akun</h3>
+                    <p>
+                        Lengkapi informasi yang diminta
+                        pada halaman pendaftaran sesuai
+                        dengan petunjuk yang tersedia.
+                    </p>
+                </div>
+            </div>
+
+            <div class="langkah">
+                <div class="nomor">05</div>
+                <div>
+                    <h3>Menyelesaikan Pendaftaran</h3>
+                    <p>
+                        Ikuti petunjuk yang ditampilkan
+                        hingga proses pembuatan akun selesai.
+                    </p>
+                </div>
+            </div>
+
+            <div class="langkah">
+                <div class="nomor">06</div>
+                <div>
+                    <h3>Masuk ke Akun Pixton</h3>
+                    <p>
+                        Setelah akun berhasil dibuat,
+                        masuk menggunakan akun yang telah
+                        didaftarkan sesuai petunjuk platform.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ETNOMATEMATIKA -->
+    <section class="etno" id="etno">
+
+        <div class="judul-section">
+            <small>Matematika dan Budaya</small>
+            <h2>Penerapan Etnomatematika</h2>
+            <p>
+                Mengenal konsep matematika melalui
+                kebudayaan dan lingkungan masyarakat.
+            </p>
+        </div>
+
+        <div class="kartu-container">
+
+            <div class="kartu">
+                <div class="ikon">🧵</div>
+                <h3>Kain Tenun</h3>
+                <p>
+                    Motif kain tenun dapat digunakan untuk
+                    mengenal pola, simetri, bentuk geometri,
+                    dan pengulangan.
+                </p>
+            </div>
+
+            <div class="kartu">
+                <div class="ikon">🏠</div>
+                <h3>Rumah Adat</h3>
+                <p>
+                    Bentuk rumah adat dapat dikaitkan
+                    dengan bangun datar, bangun ruang,
+                    ukuran, dan perbandingan.
+                </p>
+            </div>
+
+            <div class="kartu">
+                <div class="ikon">🌴</div>
+                <h3>Aktivitas Masyarakat</h3>
+                <p>
+                    Kegiatan sehari-hari masyarakat dapat
+                    menjadi contoh penerapan berhitung,
+                    pengukuran, dan perhitungan matematika.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MANFAAT -->
+    <section class="manfaat" id="manfaat">
+
+        <div class="judul-section">
+            <small>Nilai Pembelajaran</small>
+            <h2>Manfaat Komik Edukatif</h2>
+            <p>
+                Penggunaan komik sebagai media pembelajaran
+                memiliki berbagai potensi manfaat.
+            </p>
+        </div>
+
+        <div class="manfaat-container">
+
+            <div class="manfaat-item">
+                <span>💡</span>
+                <h3>Meningkatkan Kreativitas</h3>
+                <p>
+                    Mendorong peserta didik untuk
+                    mengembangkan ide dan membuat cerita
+                    melalui gambar dan percakapan.
+                </p>
+            </div>
+
+            <div class="manfaat-item">
+                <span>📐</span>
+                <h3>Memahami Matematika</h3>
+                <p>
+                    Membantu menyajikan konsep matematika
+                    melalui ilustrasi dan situasi
+                    yang mudah dibayangkan.
+                </p>
+            </div>
+
+            <div class="manfaat-item">
+                <span>🌍</span>
+                <h3>Mengenal Budaya</h3>
+                <p>
+                    Menghubungkan pembelajaran matematika
+                    dengan budaya dan kehidupan
+                    masyarakat setempat.
+                </p>
+            </div>
+
+            <div class="manfaat-item">
+                <span>👀</span>
+                <h3>Literasi Visual</h3>
+                <p>
+                    Membiasakan peserta didik memahami
+                    informasi melalui gambar,
+                    simbol, dan ilustrasi.
+                </p>
+            </div>
+
+            <div class="manfaat-item">
+                <span>🤝</span>
+                <h3>Kerja Sama</h3>
+                <p>
+                    Kegiatan membuat komik dapat
+                    dikembangkan sebagai aktivitas
+                    kolaborasi dan diskusi.
+                </p>
+            </div>
+
+            <div class="manfaat-item">
+                <span>🎯</span>
+                <h3>Belajar Menyenangkan</h3>
+                <p>
+                    Menjadikan proses pembelajaran
+                    lebih bervariasi melalui
+                    cerita dan kreativitas digital.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- KESIMPULAN -->
+    <section class="kesimpulan" id="kesimpulan">
+
+        <div class="judul-section">
+            <small>Penutup</small>
+            <h2>Kesimpulan</h2>
+        </div>
+
+        <div class="kesimpulan-box">
+
+            <h3>📚 Belajar Matematika dengan Kreatif</h3>
+
+            <p>
+                Berdasarkan pembahasan buku, pembuatan komik
+                edukatif berbasis etnomatematika dengan Pixton
+                dapat menjadi salah satu alternatif media
+                pembelajaran matematika. Penggunaan cerita,
+                karakter, ilustrasi, dan unsur budaya dapat
+                membantu menghadirkan pembelajaran yang
+                lebih kontekstual dan menarik. Dengan demikian,
+                teknologi digital dan kebudayaan dapat
+                dimanfaatkan secara bersama-sama untuk
+                mendukung kegiatan belajar matematika.
+            </p>
+
+            <br>
+
+            <a href="#beranda" class="tombol">
+                Kembali ke Beranda ↑
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>✨ Terima Kasih Telah Membaca ✨</h3>
+
+        <p>
+            Website Ringkasan Buku
+            Panduan Praktis Membuat Komik Edukatif
+            Berbasis Etnomatematika dengan Pixton.
+        </p>
+
+        <p>Semoga bermanfaat dan menambah wawasan!</p>
+
+        <a href="#beranda" class="kembali">
+            Kembali ke Atas ↑
+        </a>
+
+        <p style="margin-top:20px;">
+            © 2026 | Disusun oleh: Yos Melinda Jaky,untuk memenuhi UAS mata kuliah Pemrograman Web
+        </p>
+    </footer>
+
+</body>
+</html>
